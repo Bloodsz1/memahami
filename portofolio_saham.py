@@ -81,6 +81,7 @@ class Portofolio:
         self.daftar = {}   # dictionary: {"BBCA": objek Saham, ...}
 
     def beli(self, kode, lot, harga):
+        """Beli saham baru atau tambah saham yang sudah ada."""
         kode = kode.upper()
         if kode in self.daftar:
             # sudah punya -> hitung harga rata-rata (average price)
@@ -94,6 +95,7 @@ class Portofolio:
             self.daftar[kode] = Saham(kode, lot, harga)
 
     def jual(self, kode, lot):
+        """Jual saham tertentu. Kalau habis, hapus dari portofolio."""
         kode = kode.upper()
         if kode not in self.daftar:
             raise ValueError(f"Kamu tidak punya saham {kode}.")
@@ -105,15 +107,18 @@ class Portofolio:
             del self.daftar[kode]   # habis -> hapus dari portofolio
 
     def update_harga(self, kode, harga):
+        """Update harga sekarang untuk saham tertentu."""
         kode = kode.upper()
         if kode not in self.daftar:
             raise ValueError(f"Kamu tidak punya saham {kode}.")
         self.daftar[kode].harga_sekarang = harga
 
     def total_modal(self):
+        """Hitung total modal semua saham di portofolio."""
         return sum(s.modal() for s in self.daftar.values())
 
     def total_nilai(self):
+        """Hitung total nilai sekarang dari semua saham."""
         return sum(s.nilai_sekarang() for s in self.daftar.values())
 
     def saham_untung(self):
@@ -124,6 +129,7 @@ class Portofolio:
         return hasil
 
     def tampilkan(self):
+        """Tampilkan semua saham di portofolio beserta total modal, nilai kini, dan untung/rugi."""
         if not self.daftar:
             print("\nPortofolio masih kosong.")
             return
@@ -139,6 +145,7 @@ class Portofolio:
         print(f"Untung/Rugi : {rupiah(pl, dengan_tanda=True)} ({persen:.2f}%)")
 
     def simpan(self):
+        """Simpan data portofolio ke file JSON."""
         with open(FILE_DATA, "w") as f:
             json.dump([s.to_dict() for s in self.daftar.values()], f, indent=2)
 
