@@ -75,6 +75,7 @@ class Saham:
                 f"| kini {rupiah(self.harga_sekarang):>10} "
                 f"| P/L {rupiah(self.untung_rugi(), dengan_tanda=True):>12} ({tanda}{self.persen():.2f}%)")
 
+# ===== CLASS 2: Transaksi -> Recapt Transaksi =====
 class Transaksi:
     def __init__(self, kode, lot, harga, jenis):
         self.kode = kode.upper()
@@ -106,7 +107,7 @@ class Transaksi:
                 f"{rupiah(self.harga):>10} per lembar | Total {rupiah(self.nilai()):>12}")
 
 
-# ===== CLASS 2: Portofolio -> kumpulan banyak Saham =====
+# ===== CLASS 3: Portofolio -> kumpulan banyak Saham =====
 class Portofolio:
     def __init__(self):
         self.daftar = {}   # dictionary: {"BBCA": objek Saham, ...}
