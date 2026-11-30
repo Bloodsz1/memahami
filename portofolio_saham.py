@@ -111,6 +111,7 @@ class Transaksi:
 class Portofolio:
     def __init__(self):
         self.daftar = {}   # dictionary: {"BBCA": objek Saham, ...}
+        self.transaksi = []  # list of Transaksi
 
     def beli(self, kode, lot, harga):
         """Beli saham baru atau tambah saham yang sudah ada."""
@@ -125,6 +126,9 @@ class Portofolio:
             lama.harga_sekarang = harga
         else:
             self.daftar[kode] = Saham(kode, lot, harga)
+
+        Transaksi_baru = Transaksi(kode, lot, harga, "beli")
+        self.transaksi.append(Transaksi_baru)
 
     def jual(self, kode, lot):
         """Jual saham tertentu. Kalau habis, hapus dari portofolio."""
