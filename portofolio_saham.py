@@ -7,6 +7,7 @@ Konsep yang dipakai:
 - File         : simpan & baca data dengan JSON
 """
 import json
+from datetime import date
 
 LEMBAR_PER_LOT = 100          # 1 lot saham di BEI = 100 lembar
 FILE_DATA = "portofolio.json"
@@ -73,6 +74,36 @@ class Saham:
         return (f"{self.kode:<6} {self.lot:>4} lot | beli {rupiah(self.harga_beli):>10} "
                 f"| kini {rupiah(self.harga_sekarang):>10} "
                 f"| P/L {rupiah(self.untung_rugi(), dengan_tanda=True):>12} ({tanda}{self.persen():.2f}%)")
+
+class Transaksi:
+    def __init__(self, kode, lot, harga, jenis):
+        self.kode = kode.upper()
+        self.lot = lot
+        self.harga = harga
+        self.jenis = jenis  # "beli" atau "jual"
+        self.tanggal = date.today()
+
+    def nilai(self):
+        return self.lot * LEMBAR_PER_LOT * self.harga
+
+    def to_dict(self):
+        return {
+            "kode": self.kode,
+            "lot": self.lot,
+            "harga": self.harga,
+            "jenis": self.jenis,
+            "tanggal": str(self.tanggal),
+        }
+
+    @classmethod
+    def dari_dict(cls, data):
+        obj = cls(data["kode"], data["lot"], data["harga"], data["jenis"])
+        obj.tanggal = date.fromisoformat(data["tanggal"])
+        return obj
+
+    def __str__(self):
+        return (f"{self.tanggal} | {self.jenis.upper():<4} | {self.kode:<6} | {self.lot:>4} lot | "
+                f"{rupiah(self.harga):>10} per lembar | Total {rupiah(self.nilai()):>12}")
 
 
 # ===== CLASS 2: Portofolio -> kumpulan banyak Saham =====
