@@ -223,6 +223,15 @@ class Portofolio:
         else:
             print("Portofolio masih kosong.")
 
+    def tampilkan_riwayat(self):
+        """Tampilkan semua transaksi yang pernah dilakukan."""
+        if not self.transaksi:
+            print("\nBelum ada transaksi.")
+            return
+        print("\n--- RIWAYAT TRANSAKSI ---")
+        for t in self.transaksi:
+            print(t)
+
             
 # ===== Program utama: menu interaktif =====
 def baca_angka(pesan):
