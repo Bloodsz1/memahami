@@ -138,8 +138,8 @@ class Portofolio:
         saham = self.daftar[kode]
         if lot > saham.lot:
             raise ValueError(f"Lot {kode} kamu hanya {saham.lot}.")
-        saham.lot[kode] -= lot
-        if saham.lot[kode] == 0:
+        saham.lot -= lot
+        if saham.lot == 0:
             del self.daftar[kode]   # habis -> hapus dari portofolio
         
         catatan_transaksi = Transaksi(kode, lot, harga, "jual")
