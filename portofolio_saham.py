@@ -189,6 +189,11 @@ class Portofolio:
         with open(FILE_DATA, "w") as f:
             json.dump([s.to_dict() for s in self.daftar.values()], f, indent=2)
 
+    def simpan_transaksi(self):
+        """Simpan riwayat transaksi ke file JSON>"""
+        with open (FILE_TRANSAKSI, "W") as f:
+            json.dump ([t.to_dict() for t in self.transaksi], f, indent=2)
+            
     def muat(self):
         try:
             with open(FILE_DATA) as f:
@@ -233,10 +238,6 @@ class Portofolio:
         for t in self.transaksi:
             print(t)
 
-    def simpan_transaksi(self):
-        """Simpan riwayat transaksi ke file JSON>"""
-        with open (FILE_TRANSAKSI, "W") as f:
-            json.dump ([t.to_dict() for t in self.transaksi], f, indent=2)
             
 # ===== Program utama: menu interaktif =====
 def baca_angka(pesan):
