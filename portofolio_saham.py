@@ -260,6 +260,7 @@ def main():
         print("5. Lihat saham yang sedang untung")
         print("6. Lihat saham terbaik")
         print("7. Lihat statistik portofolio")
+        print("8. Lihat riwayat transaksi")
         print("0. Keluar")
         pilihan = input("Pilih menu: ").strip()
 
@@ -281,7 +282,7 @@ def main():
                 harga = baca_angka("Harga sekarang per lembar: ")
                 portofolio.update_harga(kode, harga)
                 print("Harga diperbarui.")
-            elif pilihan == "4":
+            elif pilihan == "4":    
                 portofolio.tampilkan()
             elif pilihan == "5":
                 untung = portofolio.saham_untung()  
@@ -298,6 +299,8 @@ def main():
                     print("Portofolio kosong.")
             elif pilihan == "7":
                 portofolio.statistik()
+            elif pilihan == "8":
+                portofolio.tampilkan_riwayat()
             elif pilihan == "0":
                 print("Data tersimpan. Sampai jumpa!")
                 break
