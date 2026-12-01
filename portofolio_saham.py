@@ -127,10 +127,10 @@ class Portofolio:
         else:
             self.daftar[kode] = Saham(kode, lot, harga)
 
-        Transaksi_baru = Transaksi(kode, lot, harga, "beli")
-        self.transaksi.append(Transaksi_baru)
+        transaksi_baru = Transaksi(kode, lot, harga, "beli")
+        self.transaksi.append(transaksi_baru)
 
-    def jual(self, kode, lot):
+    def jual(self, kode, lot, harga):
         """Jual saham tertentu. Kalau habis, hapus dari portofolio."""
         kode = kode.upper()
         if kode not in self.daftar:
@@ -138,9 +138,12 @@ class Portofolio:
         saham = self.daftar[kode]
         if lot > saham.lot:
             raise ValueError(f"Lot {kode} kamu hanya {saham.lot}.")
-        saham.lot -= lot
-        if saham.lot == 0:
+        saham.lot[kode] -= lot
+        if saham.lot[kode] == 0:
             del self.daftar[kode]   # habis -> hapus dari portofolio
+        
+        catatan_transaksi = Transaksi(kode, lot, harga, "jual")
+        self.transaksi.append(catatan_transaksi)
 
     def update_harga(self, kode, harga):
         """Update harga sekarang untuk saham tertentu."""
