@@ -264,7 +264,8 @@ def main():
             elif pilihan == "2":
                 kode = input("Kode saham: ")
                 lot = int(baca_angka("Jumlah lot dijual: "))
-                portofolio.jual(kode, lot)
+                harga = baca_angka("Harga jual per lembar: ")
+                portofolio.jual(kode, lot, harga)
                 print("Berhasil dijual.")
             elif pilihan == "3":
                 kode = input("Kode saham: ")
