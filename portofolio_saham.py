@@ -11,6 +11,7 @@ from datetime import date
 
 LEMBAR_PER_LOT = 100          # 1 lot saham di BEI = 100 lembar
 FILE_DATA = "portofolio.json"
+FILE_TRANSAKSI = "transaksi.json"
 
 
 def rupiah(angka, dengan_tanda=False):
@@ -232,6 +233,10 @@ class Portofolio:
         for t in self.transaksi:
             print(t)
 
+    def simpan_transaksi(self):
+        """Simpan riwayat transaksi ke file JSON>"""
+        with open (FILE_TRANSAKSI, "W") as f:
+            json.dump ([t.to_dict() for t in self.transaksi], f, indent=2)
             
 # ===== Program utama: menu interaktif =====
 def baca_angka(pesan):
