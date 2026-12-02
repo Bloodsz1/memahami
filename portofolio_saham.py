@@ -316,7 +316,7 @@ def main():
             print(f"Error: {error}")
 
         portofolio.simpan()   # simpan otomatis setiap selesai aksi
-        portofolio.simpan_riwayat() 
+        portofolio.simpan_transaksi() 
 
 
 if __name__ == "__main__":
