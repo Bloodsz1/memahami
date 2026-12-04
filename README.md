@@ -1,7 +1,7 @@
 # Pelacak Portofolio Saham
 
-(Program sederhana untuk evaluasi kinerja investasi saham)
-(Prigram ini saya buat, karena saya masih pemula maka mungkin kodenya tidak sempurna)
+(Program sederhana untuk evaluasi kinerja investasi saham.)
+(Proyek belajar Python dasar dan OOP yang terus dikembangkan menuju integrasi AI.)
 
 ## Fitur
 - Beli saham
@@ -11,11 +11,12 @@
 - Lihat saham yang sedang untung
 - Lihat saham terbaik
 - Lihat statistik portofolio
-- Data tersimpan otomatis di `portofolio.json`
+- Lihat riwayat transaksi
+- Data tersimpan otomatis di `portofolio.json` dan `transaksi.json`
 
 ## Cara menjalankan
 ```
-python portofolio_saham.py
+uv run portofolio_saham.py
 ```
 
 ## Struktur kode
@@ -29,3 +30,7 @@ python portofolio_saham.py
 3. dictionary
 4. Looping
 5. if statement
+6. f-string
+7. try/except
+8. Datetime
+9. panggilan API
