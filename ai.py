@@ -4,7 +4,8 @@ from google import genai
 load_dotenv()                  # 1. baca .env, kunci jadi tersedia
 client = genai.Client()        # 2. buat "penelepon" ke Gemini (ambil kunci otomatis)
 
-def tanya_ai(pertanyaan,konteks=""):
+
+def tanya_ai(pertanyaan, konteks=""):
     """Kirim pertanyaan ke Gemini beserta konteks, kembalikan jawaban sebagai teks."""
     pesan = (
         "Kamu asisten yang membantu menjelaskan portofolio saham dalam bahasa Indonesia "
@@ -18,6 +19,7 @@ def tanya_ai(pertanyaan,konteks=""):
         input=pesan
     )
     return response.output_text
+
 
 if __name__ == "__main__":
     data = "BBCA 10 lot, harga beli Rp9.500, harga kini Rp9.000"
