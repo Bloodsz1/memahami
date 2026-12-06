@@ -1,5 +1,6 @@
 from dotenv import load_dotenv
 from google import genai
+MODEL="gemini-3.5-flash-lite"
 
 load_dotenv()                  # 1. baca .env, kunci jadi tersedia
 client = genai.Client()        # 2. buat "penelepon" ke Gemini (ambil kunci otomatis)
@@ -15,7 +16,7 @@ def tanya_ai(pertanyaan, konteks=""):
         f"PERTANYAAN: {pertanyaan}"
     )
     response = client.interactions.create(
-        model="gemini-3.5-flash-lite",
+        model=MODEL,
         input=pesan
     )
     return response.output_text
