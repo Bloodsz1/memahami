@@ -330,9 +330,15 @@ def main():
                 print("=== KONTEKS YANG DIKIRIM ===")
                 print(konteks)
                 pertanyaan = input("Masukkan pertanyaan untuk AI: ")
-                jawaban = tanya_ai(pertanyaan, konteks)
-                print("\n ==== Jawaban AI ====")
-                print(jawaban)
+                if not pertanyaan.strip():
+                    print("pertanyaan tidak boleh kosong")
+                    continue
+                try:
+                    jawaban = tanya_ai(pertanyaan, konteks)
+                    print("\n ==== Jawaban AI ====")
+                    print(jawaban)
+                except Exception as error:
+                    print(f"Gagal menghubungi AI. Cek internet atau coba lagi nanti. Detail: {error}")
             elif pilihan == "0":
                 print("Data tersimpan. Sampai jumpa!")
                 break
