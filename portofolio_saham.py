@@ -8,6 +8,7 @@ Konsep yang dipakai:
 """
 import json
 from datetime import date
+from ai import tanya_ai
 
 LEMBAR_PER_LOT = 100          # 1 lot saham di BEI = 100 lembar
 FILE_DATA = "portofolio.json"
@@ -251,7 +252,7 @@ class Portofolio:
         teks.append(f"Total modal : {rupiah(modal)}")
         teks.append(f"Nilai kini  : {rupiah(nilai)}")
         teks.append(f"Untung/Rugi : {rupiah(nilai - modal, dengan_tanda=True)} ({(nilai - modal) / modal * 100:.2f}%)")
-        
+
         return "\n".join(teks)
         
                     
@@ -283,6 +284,7 @@ def main():
         print("6. Lihat saham terbaik")
         print("7. Lihat statistik portofolio")
         print("8. Lihat riwayat transaksi")
+        print("9. Tanya AI tentang portofolio")
         print("0. Keluar")
         pilihan = input("Pilih menu: ").strip()
 
@@ -323,6 +325,14 @@ def main():
                 portofolio.statistik()
             elif pilihan == "8":
                 portofolio.tampilkan_riwayat()
+            elif pilihan == "9":
+                konteks = portofolio.ringkasan_teks()
+                print("=== KONTEKS YANG DIKIRIM ===")
+                print(konteks)
+                pertanyaan = input("Masukkan pertanyaan untuk AI: ")
+                jawaban = tanya_ai(pertanyaan, konteks)
+                print("\n ==== Jawaban AI ====")
+                print(jawaban)
             elif pilihan == "0":
                 print("Data tersimpan. Sampai jumpa!")
                 break
