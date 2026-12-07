@@ -238,7 +238,23 @@ class Portofolio:
         for t in self.transaksi:
             print(t)
 
-            
+
+    def ringkasan_teks(self):
+        """Buat ringkasan portofolio dalam bentuk teks untuk dikirim ke AI."""
+        if not self.daftar:
+            return "Portofolio masih kosong."
+        teks = []
+        for saham in self.daftar.values():
+            teks.append(str(saham))
+
+        modal, nilai = self.total_modal(), self.total_nilai()
+        teks.append(f"Total modal : {rupiah(modal)}")
+        teks.append(f"Nilai kini  : {rupiah(nilai)}")
+        teks.append(f"Untung/Rugi : {rupiah(nilai - modal, dengan_tanda=True)} ({(nilai - modal) / modal * 100:.2f}%)")
+        
+        return "\n".join(teks)
+        
+                    
 # ===== Program utama: menu interaktif =====
 def baca_angka(pesan):
     """Minta input angka. Ulangi terus sampai user mengisi dengan benar."""
