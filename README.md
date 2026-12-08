@@ -34,3 +34,4 @@ uv run portofolio_saham.py
 7. try/except
 8. Datetime
 9. panggilan API
+10. file eval untuk mengecek kinerja AI
