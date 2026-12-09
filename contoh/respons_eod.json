@@ -1,0 +1,31 @@
+{
+  "pagination": {
+    "limit": 100,
+    "offset": 0,
+    "count": 1,
+    "total": 1
+  },
+  "data": [
+    {
+      "open": 6050.0,
+      "high": 6075.0,
+      "low": 6000.0,
+      "close": 6050.0,
+      "volume": 75718900.0,
+      "adj_high": 6075.0,
+      "adj_low": 6000.0,
+      "adj_close": 6050.0,
+      "adj_open": 6050.0,
+      "adj_volume": null,
+      "split_factor": 1.0,
+      "dividend": 0.0,
+      "name": "PT Bank Central Asia Tbk",
+      "exchange_code": null,
+      "asset_type": null,
+      "price_currency": "IDR",
+      "symbol": "BBCA.JK",
+      "exchange": "XIDX",
+      "date": "2026-12-08T00:00:00+0000"
+    }
+  ]
+}
