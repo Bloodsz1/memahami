@@ -268,6 +268,8 @@ def baca_angka(pesan):
             return nilai
         except ValueError:
             print("Masukkan angka yang valid.")
+
+
 def tampikan_menu():
     print("\n--- PORTOFOLIO SAHAM ---")
     print("1. Beli saham")
@@ -280,6 +282,24 @@ def tampikan_menu():
     print("8. Lihat riwayat transaksi")
     print("9. Tanya AI tentang portofolio")
     print("0. Keluar")
+
+
+def menu_tanya_ai(portofolio):
+    """Menu 9: minta pertanyaan lalu kirim ke AI bersama ringkasan portofolio."""
+    konteks = portofolio.ringkasan_teks()
+    print("=== KONTEKS YANG DIKIRIM ===")
+    print(konteks)
+    pertanyaan = input("Masukkan pertanyaan untuk AI: ")
+    if not pertanyaan.strip():
+        print("pertanyaan tidak boleh kosong")
+        return
+    try:
+        jawaban = tanya_ai(pertanyaan, konteks)
+        print("\n ==== Jawaban AI ====")
+        print(jawaban)
+    except Exception as error:
+        print(f"Gagal menghubungi AI. Cek internet atau coba lagi nanti. Detail: {error}")
+
 
 def main():
     portofolio = Portofolio()
@@ -327,19 +347,7 @@ def main():
             elif pilihan == "8":
                 portofolio.tampilkan_riwayat()
             elif pilihan == "9":
-                konteks = portofolio.ringkasan_teks()
-                print("=== KONTEKS YANG DIKIRIM ===")
-                print(konteks)
-                pertanyaan = input("Masukkan pertanyaan untuk AI: ")
-                if not pertanyaan.strip():
-                    print("pertanyaan tidak boleh kosong")
-                    continue
-                try:
-                    jawaban = tanya_ai(pertanyaan, konteks)
-                    print("\n ==== Jawaban AI ====")
-                    print(jawaban)
-                except Exception as error:
-                    print(f"Gagal menghubungi AI. Cek internet atau coba lagi nanti. Detail: {error}")
+                menu_tanya_ai(portofolio)
             elif pilihan == "0":
                 print("Data tersimpan. Sampai jumpa!")
                 break
