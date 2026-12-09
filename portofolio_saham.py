@@ -270,7 +270,7 @@ def baca_angka(pesan):
             print("Masukkan angka yang valid.")
 
 
-def tampikan_menu():
+def tampilkan_menu():
     print("\n--- PORTOFOLIO SAHAM ---")
     print("1. Beli saham")
     print("2. Jual saham")
@@ -306,7 +306,7 @@ def main():
     portofolio.muat()
 
     while True:
-        tampikan_menu()
+        tampilkan_menu()
         pilihan = input("Pilih menu: ").strip()
 
         try:
