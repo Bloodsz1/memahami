@@ -38,10 +38,7 @@ def baca_harga(respons):
     return respons["data"][0]["close"]     # isi kunci harga penutupan
 
 
-if __name__ == "__main__":
-    hasil = ambil_harga_terakhir("BBCA")
-    if hasil is not None:
-        os.makedirs("contoh", exist_ok=True)
-        with open("contoh/respons_eod.json", "w") as f:
-            json.dump(hasil, f, indent=2)
-        print("Tersimpan di contoh/respons_eod.json")
+def ambil_harga(kode):
+    """Harga penutupan terakhir sebuah saham IDX sebagai angka, atau None kalau gagal."""
+    respons = ambil_harga_terakhir(kode)
+    return baca_harga(respons)
