@@ -314,7 +314,9 @@ def menu_tanya_ai(portofolio):
 def main():
     portofolio = Portofolio()
     portofolio.muat()
+    portofolio.muat_transaksi()
 
+    
     while True:
         tampilkan_menu()
         pilihan = input("Pilih menu: ").strip()
