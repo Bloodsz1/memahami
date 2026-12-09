@@ -268,24 +268,25 @@ def baca_angka(pesan):
             return nilai
         except ValueError:
             print("Masukkan angka yang valid.")
-
+def tampikan_menu():
+    print("\n--- PORTOFOLIO SAHAM ---")
+    print("1. Beli saham")
+    print("2. Jual saham")
+    print("3. Update harga saham")
+    print("4. Lihat portofolio")
+    print("5. Lihat saham yang sedang untung")
+    print("6. Lihat saham terbaik")
+    print("7. Lihat statistik portofolio")
+    print("8. Lihat riwayat transaksi")
+    print("9. Tanya AI tentang portofolio")
+    print("0. Keluar")
 
 def main():
     portofolio = Portofolio()
     portofolio.muat()
 
     while True:
-        print("\n--- PORTOFOLIO SAHAM ---")
-        print("1. Beli saham")
-        print("2. Jual saham")
-        print("3. Update harga saham")
-        print("4. Lihat portofolio")
-        print("5. Lihat saham yang sedang untung")
-        print("6. Lihat saham terbaik")
-        print("7. Lihat statistik portofolio")
-        print("8. Lihat riwayat transaksi")
-        print("9. Tanya AI tentang portofolio")
-        print("0. Keluar")
+        tampikan_menu()
         pilihan = input("Pilih menu: ").strip()
 
         try:
