@@ -204,6 +204,16 @@ class Portofolio:
         except FileNotFoundError:
             pass   # pertama kali jalan, file belum ada -> tidak apa-apa
 
+
+    def muat_transaksi(self):
+        """Baca riwayat transaksi dari file JSON."""
+        try:
+            with open(FILE_TRANSAKSI) as f:
+                for data in json.load(f):
+                    self.transaksi.append(Transaksi.dari_dict(data))
+        except FileNotFoundError:
+            pass
+
     def saham_terbaik(self):
         """Cari saham dengan persentase untung terbesar."""
         terbaik = None
