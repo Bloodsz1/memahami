@@ -9,6 +9,7 @@ Konsep yang dipakai:
 import json
 from datetime import date
 from ai import tanya_ai
+from harga import ambil_harga_cache
 
 LEMBAR_PER_LOT = 100          # 1 lot saham di BEI = 100 lembar
 FILE_DATA = "portofolio.json"
@@ -306,6 +307,7 @@ def tampilkan_menu():
     print("7. Lihat statistik portofolio")
     print("8. Lihat riwayat transaksi")
     print("9. Tanya AI tentang portofolio")
+    print("10. Ambil harga terbaru dari Maketctack")
     print("0. Keluar")
 
 
