@@ -307,7 +307,7 @@ def tampilkan_menu():
     print("7. Lihat statistik portofolio")
     print("8. Lihat riwayat transaksi")
     print("9. Tanya AI tentang portofolio")
-    print("10. Ambil harga terbaru dari Maketctack")
+    print("10. Ambil harga terbaru dari Marketstack")
     print("0. Keluar")
 
 
