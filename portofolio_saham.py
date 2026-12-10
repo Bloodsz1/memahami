@@ -154,6 +154,21 @@ class Portofolio:
             raise ValueError(f"Kamu tidak punya saham {kode}.")
         self.daftar[kode].harga_sekarang = harga
 
+
+    def perbarui_harga_otomatis(self, pengambil_harga):
+        """Perbarui harga_sekarang semua saham. Kembalikan dua daftar kode: berhasil dan gagal."""
+        berhasil = []
+        gagal = []
+        for kode, saham in self.daftar.items():
+            harga = pengambil_harga(kode)    # 1. panggil pengambil_harga dengan kode
+            if harga is None:
+                gagal.append(kode)
+            else:
+                saham.harga_sekarang = harga   # 2. ubah harga_sekarang saham ini jadi harga
+                berhasil.append(kode)
+        return berhasil, gagal
+
+
     def total_modal(self):
         """Hitung total modal semua saham di portofolio."""
         return sum(s.modal() for s in self.daftar.values())
