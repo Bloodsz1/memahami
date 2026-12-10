@@ -45,3 +45,28 @@ def ambil_harga(kode):
     """Harga penutupan terakhir sebuah saham IDX sebagai angka, atau None kalau gagal."""
     respons = ambil_harga_terakhir(kode)
     return baca_harga(respons)
+
+
+def ambil_harga_cache(kode, sumber=ambil_harga):
+    """Pakai harga tersimpan kalau masih baru, kalau tidak panggil sumber."""
+    kode = kode.upper()
+    hari_ini = date.today()
+
+    try:
+        with open(FILE_CACHE) as f:
+            cache = json.load(f)
+    except FileNotFoundError:
+        cache = {}
+
+    if kode in cache:
+        tanggal_ambil = date.fromisoformat(cache[kode]["tanggal"])
+        umur = (hari_ini - tanggal_ambil).days
+        if umur < MASA_BERLAKU_HARI:
+            return cache[kode]["harga"]
+
+    harga = sumber(kode)
+    if harga is not None:
+        cache[kode] = {"harga": harga, "tanggal": hari_ini.isoformat()}
+        with open(FILE_CACHE, "w") as f:
+            json.dump(cache, f, indent=2)
+    return harga
