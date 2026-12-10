@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 URL = "https://api.marketstack.com/v2/eod/latest"
+FILE_CACHE = "cache_harga.json"
+MASA_BERLAKU_HARI = 7     # harga tersimpan dianggap masih baru selama 7 hari
 
 
 def ambil_harga_terakhir(kode):
