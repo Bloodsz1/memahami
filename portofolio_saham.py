@@ -377,6 +377,17 @@ def main():
                 portofolio.tampilkan_riwayat()
             elif pilihan == "9":
                 menu_tanya_ai(portofolio)
+            elif pilihan == "10":
+                if not portofolio.daftar:
+                    print("Portofolio masih kosong.")
+                else:
+                    print("Mengambil harga (harga tersimpan dipakai kalau masih baru)...")
+                    try:
+                        berhasil, gagal = portofolio.perbarui_harga_otomatis(ambil_harga_cache)
+                        print(f"Berhasil diperbarui: {berhasil}")
+                        print(f"Gagal              : {gagal}")
+                    except Exception as error:
+                        print(f"Gagal memperbarui harga. Detail: {error}")
             elif pilihan == "0":
                 print("Data tersimpan. Sampai jumpa!")
                 break
