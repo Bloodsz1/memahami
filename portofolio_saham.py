@@ -207,7 +207,7 @@ class Portofolio:
             json.dump([s.to_dict() for s in self.daftar.values()], f, indent=2)
 
     def simpan_transaksi(self):
-        """Simpan riwayat transaksi ke file JSON>"""
+        """Simpan riwayat transaksi ke file JSON."""
         with open (FILE_TRANSAKSI, "w") as f:
             json.dump ([t.to_dict() for t in self.transaksi], f, indent=2)
             
@@ -384,8 +384,8 @@ def main():
                     print("Mengambil harga (harga tersimpan dipakai kalau masih baru)...")
                     try:
                         berhasil, gagal = portofolio.perbarui_harga_otomatis(ambil_harga_cache)
-                        print(f"Berhasil diperbarui: {berhasil}")
-                        print(f"Gagal              : {gagal}")
+                        print(f"Berhasil diperbarui: {", ".join(berhasil) or "-"}")
+                        print(f"Gagal              : {", ".join(gagal) or "-"}")
                     except Exception as error:
                         print(f"Gagal memperbarui harga. Detail: {error}")
             elif pilihan == "0":
