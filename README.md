@@ -35,3 +35,5 @@ uv run portofolio_saham.py
 8. Datetime
 9. panggilan API
 10. file eval untuk mengecek kinerja AI
+11. Mengambil harga saham dari market
+12. Menyimpan harga saham dari market
