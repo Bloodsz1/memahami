@@ -1,4 +1,4 @@
-from ai import tanya_ai
+from memahami.ai import tanya_ai
 from kasus_eval import KONTEKS, KASUS
 
 jumlah_lulus = 0

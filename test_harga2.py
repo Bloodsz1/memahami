@@ -1,4 +1,4 @@
-from harga import ambil_harga_cache
+from memahami.harga import ambil_harga_cache
 
 
 def test_cache_hanya_memanggil_sumber_sekali(tmp_path, monkeypatch):

@@ -1,7 +1,7 @@
 import json
 import pytest
-from harga import baca_harga
-from portofolio_saham import Portofolio
+from memahami.harga import baca_harga
+from memahami.models import Portofolio
 
 
 def test_perbarui_harga_dan_baca_harga():
