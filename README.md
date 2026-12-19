@@ -1,31 +1,43 @@
 # Pelacak Portofolio Saham
 
-(Program sederhana untuk evaluasi kinerja investasi saham.)
-(Proyek belajar Python dasar dan OOP yang terus dikembangkan menuju integrasi AI.)
+Program sederhana untuk evaluasi kinerja investasi saham IDX.
+Proyek belajar Python dasar dan OOP yang terus dikembangkan menuju integrasi AI.
 
 ## Fitur
-- Beli saham
+- Beli saham (harga rata-rata dihitung otomatis)
 - Jual saham
-- Update harga saham
-- Lihat portofolio
-- Lihat saham yang sedang untung
-- Lihat saham terbaik
-- Lihat statistik portofolio
+- Update harga saham, manual atau otomatis dari Marketstack (dengan cache 7 hari)
+- Lihat portofolio, saham yang untung, saham terbaik, dan statistik
 - Lihat riwayat transaksi
+- Tanya AI (Gemini) tentang portofolio
 - Data tersimpan otomatis di `portofolio.json` dan `transaksi.json`
 
 ## Cara menjalankan
 ```
-uv run portofolio_saham.py
+uv run memahami
+```
+
+## Menjalankan tes
+```
+uv run pytest
 ```
 
 ## Struktur kode
-- `class Saham`
-- `class Portofolio`
-- `main()`
+```
+src/memahami/
+├── __init__.py   pintu masuk program (fungsi main)
+├── models.py     logika: Saham, Transaksi, Portofolio (tanpa print/input/file)
+├── storage.py    simpan dan muat data ke file JSON
+├── cli.py        menu dan tampilan di terminal
+├── harga.py      ambil harga dari Marketstack + cache
+└── ai.py         tanya jawab dengan Gemini
+```
+
+Aturan pembagian: `models.py` hanya berisi logika, `storage.py` hanya urusan file,
+`cli.py` hanya urusan tampilan. Dengan begitu tiap bagian bisa dites dan diganti sendiri-sendiri.
 
 ## Konsep Python yang dipakai
-1. OOP mulai dari class, @property, classmethod
+1. OOP: class, @property, classmethod
 2. json
 3. dictionary
 4. Looping
@@ -33,7 +45,8 @@ uv run portofolio_saham.py
 6. f-string
 7. try/except
 8. Datetime
-9. panggilan API
-10. file eval untuk mengecek kinerja AI
-11. Mengambil harga saham dari market
-12. Menyimpan harga saham dari market
+9. Panggilan API
+10. File eval untuk mengecek kinerja AI
+11. Mengambil dan menyimpan (cache) harga saham dari market
+12. Tes otomatis dengan pytest
+13. Memecah program menjadi modul (models, storage, cli)
