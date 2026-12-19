@@ -25,3 +25,13 @@ def test_perbarui_harga_dan_baca_harga():
     assert baca_harga(contoh) == 6050.0
     assert baca_harga({"data": []}) is None
     assert baca_harga(None) is None
+
+
+def test_beli_tercatat_di_riwayat():
+    p = Portofolio()
+    p.beli("BBCA", 10, 9000)
+
+    assert "BBCA" in p.daftar
+    assert len(p.transaksi) == 1
+    assert p.transaksi[0].kode == "BBCA"
+    assert p.transaksi[0].jenis == "beli"
