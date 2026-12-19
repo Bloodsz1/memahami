@@ -1,0 +1,27 @@
+import json
+from harga import baca_harga
+from portofolio_saham import Portofolio
+
+
+def test_perbarui_harga_dan_baca_harga():
+    with open("contoh/respons_eod.json") as f:
+        contoh = json.load(f)
+
+    p = Portofolio()
+    p.beli("BBCA", 10, 9000)
+    p.beli("TLKM", 5, 3000)
+
+    # harga berhasil diambil -> harga_sekarang berubah
+    hasil = p.perbarui_harga_otomatis(lambda kode: 1234)
+    assert hasil == (["BBCA", "TLKM"], [])
+    assert p.daftar["BBCA"].harga_sekarang == 1234
+
+    # harga gagal diambil (None) -> harga lama tidak berubah
+    hasil = p.perbarui_harga_otomatis(lambda kode: None)
+    assert hasil == ([], ["BBCA", "TLKM"])
+    assert p.daftar["BBCA"].harga_sekarang == 1234
+
+    # baca_harga
+    assert baca_harga(contoh) == 6050.0
+    assert baca_harga({"data": []}) is None
+    assert baca_harga(None) is None

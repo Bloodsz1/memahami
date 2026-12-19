@@ -1,0 +1,24 @@
+[
+{
+    "nama" : "Farros",
+    "umur" : 19,
+    "Sudah menikah" : false,
+    "Skill" : ["Python", "JSON", "API", "Prompting", "RAG"],
+    "Alamat" : {
+        "Kota" : "Kudus",
+        "Provinsi" : "jawa tengah",
+        "Negara" : "Indonesia"
+    }
+},
+{
+    "nama" : "Fatih",
+    "umur" : 20,
+    "Sudah menikah" : true,
+    "Skill" : ["Sipil engineering", "Boxing","Bussiness", "Keep learning"],
+    "Alamat" : {
+        "Kota" : "Kudus",
+        "Provinsi" : "jawa tengah",
+        "Negara" : "Indonesia"
+    }
+}
+]
