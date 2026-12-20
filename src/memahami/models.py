@@ -139,11 +139,12 @@ class Portofolio:
         saham = self.daftar[kode]
         if lot > saham.lot:
             raise ValueError(f"Lot {kode} kamu hanya {saham.lot}.")
+        untung = lot * LEMBAR_PER_LOT * (harga - saham.harga_beli)
         saham.lot -= lot
         if saham.lot == 0:
             del self.daftar[kode]   # habis -> hapus dari portofolio
 
-        self.transaksi.append(Transaksi(kode, lot, harga, "jual"))
+        self.transaksi.append(Transaksi(kode, lot, harga, "jual", untung_terealisasi=untung))
 
     def update_harga(self, kode, harga):
         """Update harga sekarang untuk saham tertentu."""
