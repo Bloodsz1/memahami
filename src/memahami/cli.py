@@ -59,6 +59,7 @@ def tampilkan_statistik(portofolio):
     print("\n--- STATISTIK PORTOFOLIO ---")
     print(f"Jumlah jenis saham : {len(portofolio.daftar)}")
     print(f"Total seluruh lot  : {portofolio.total_lot()}")
+    print(f"Untung terealiasi : {rupiah(portofolio.total_untung_terealisasi(), dengan_tanda=True)}")
 
     terbaik = portofolio.saham_terbaik()
     if terbaik:
