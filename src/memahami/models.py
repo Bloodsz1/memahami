@@ -174,6 +174,10 @@ class Portofolio:
         """Hitung total nilai sekarang dari semua saham."""
         return sum(s.nilai_sekarang() for s in self.daftar.values())
 
+    def total_untung_terealisasi(self):
+        """Jumlahkan untung (atau rugi) dari semua transaksi jual."""
+        return sum(t.untung_terealisasi for t in self.transaksi if t.jenis == "jual")
+        
     def total_lot(self):
         """Hitung total lot dari semua saham."""
         return sum(s.lot for s in self.daftar.values())
