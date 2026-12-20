@@ -76,12 +76,14 @@ class Saham:
 
 # ===== CLASS 2: Transaksi -> catatan satu kali beli/jual =====
 class Transaksi:
-    def __init__(self, kode, lot, harga, jenis):
+    def __init__(self, kode, lot, harga, jenis, untung_terealisasi=0):
         self.kode = kode.upper()
         self.lot = lot
         self.harga = harga
         self.jenis = jenis  # "beli" atau "jual"
         self.tanggal = date.today()
+        self.untung_terealisasi = untung_terealisasi
+
 
     def nilai(self):
         return self.lot * LEMBAR_PER_LOT * self.harga
@@ -93,11 +95,12 @@ class Transaksi:
             "harga": self.harga,
             "jenis": self.jenis,
             "tanggal": str(self.tanggal),
+            "untung terealisasi": self.untung_terealisasi,
         }
 
     @classmethod
     def dari_dict(cls, data):
-        obj = cls(data["kode"], data["lot"], data["harga"], data["jenis"])
+        obj = cls(data["kode"], data["lot"], data["harga"], data["jenis"], data.get("untung terealisasi", 0))
         obj.tanggal = date.fromisoformat(data["tanggal"])
         return obj
 
