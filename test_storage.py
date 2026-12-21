@@ -1,6 +1,6 @@
 import pytest
-from memahami.models import Portofolio
-from memahami.storage import buka_database, muat, simpan
+from memahami.models import Portofolio, Saham
+from memahami.storage import buka_database, muat, muat_saham, simpan, simpan_saham
 
 
 def test_simpan_lalu_muat_menghasilkan_data_yang_sama(tmp_path):

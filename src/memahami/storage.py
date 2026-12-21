@@ -9,6 +9,7 @@ import json
 import sqlite3
 from memahami.models import Portofolio, Saham, Transaksi
 
+
 FILE_DATA = "portofolio.json"
 FILE_TRANSAKSI = "transaksi.json"
 
@@ -68,3 +69,53 @@ def buka_database(file_db):
     db = sqlite3.connect(file_db)
     db.executescript(SKEMA)
     return db
+
+
+def simpan_saham(db, saham):
+    """Simpan satu Saham. Kalau kodenya sudah ada, perbarui barisnya."""
+    db.execute(
+        """
+        INSERT INTO saham (kode, lot, harga_beli, harga_sekarang)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT(kode) DO UPDATE SET
+            lot = excluded.lot,
+            harga_beli = excluded.harga_beli,
+            harga_sekarang = excluded.harga_sekarang
+        """,
+        (saham.kode, saham.lot, saham.harga_beli, saham.harga_sekarang),
+    )
+    db.commit()
+
+
+def muat_saham(db):
+    """Baca semua baris tabel saham, kembalikan dictionary {kode: Saham}."""
+    hasil = {}
+    for kode, lot, harga_beli, harga_sekarang in db.execute(
+        "SELECT kode, lot, harga_beli, harga_sekarang FROM saham"
+    ):
+        hasil[kode] = Saham(kode, lot, harga_beli, harga_sekarang)   # 5
+    return hasil
+
+
+def test_simpan_saham_lalu_muat(tmp_path):
+    db = buka_database(tmp_path / "uji.db")
+    simpan_saham(db, Saham("ASII", 124, 2000, 2100))
+
+    hasil = muat_saham(db)
+
+    assert hasil["ASII"].lot == 124
+    assert hasil["ASII"].harga_beli == 2000
+    assert hasil["ASII"].harga_sekarang == 2100
+    db.close()
+
+
+def test_simpan_saham_dua_kali_memperbarui_bukan_menambah(tmp_path):
+    db = buka_database(tmp_path / "uji.db")
+    simpan_saham(db, Saham("ASII", 124, 2000))
+    simpan_saham(db, Saham("ASII", 144, 2100))
+
+    hasil = muat_saham(db)
+
+    assert len(hasil) == 1
+    assert hasil["ASII"].lot == 144
+    db.close()
