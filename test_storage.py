@@ -35,7 +35,7 @@ def test_buka_database_membuat_dua_tabel(tmp_path):
     nama_tabel = {baris[0]for baris in db.execute(perintah)} 
 
     assert "saham" in nama_tabel
-    assert "Transaksi" in nama_tabel
+    assert "transaksi" in nama_tabel
     db.close()
 
 
