@@ -1,6 +1,6 @@
 import pytest
 from memahami.models import Portofolio
-from memahami.storage import muat, simpan
+from memahami.storage import buka_database, muat, simpan
 
 
 def test_simpan_lalu_muat_menghasilkan_data_yang_sama(tmp_path):
@@ -26,3 +26,19 @@ def test_muat_tanpa_file_menghasilkan_portofolio_kosong(tmp_path):
 
     assert hasil.daftar == {}
     assert hasil.transaksi == []
+
+
+def test_buka_database_membuat_dua_tabel(tmp_path):
+    db = buka_database(tmp_path / "uji.db")
+
+    perintah = "SELECT name FROM sqlite_master WHERE type = 'table'"
+    nama_tabel = {baris[0]for baris in db.execute(perintah)} 
+
+    assert "saham" in nama_tabel
+    assert "Transaksi" in nama_tabel
+    db.close()
+
+
+def test_buka_database_dua_kali_tidak_error(tmp_path):
+    buka_database(tmp_path / "uji.db").close
+    buka_database(tmp_path / "uji.db").close
