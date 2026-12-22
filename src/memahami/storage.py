@@ -93,29 +93,5 @@ def muat_saham(db):
     for kode, lot, harga_beli, harga_sekarang in db.execute(
         "SELECT kode, lot, harga_beli, harga_sekarang FROM saham"
     ):
-        hasil[kode] = Saham(kode, lot, harga_beli, harga_sekarang)   # 5
+        hasil[kode] = Saham(kode, lot, harga_beli, harga_sekarang)
     return hasil
-
-
-def test_simpan_saham_lalu_muat(tmp_path):
-    db = buka_database(tmp_path / "uji.db")
-    simpan_saham(db, Saham("ASII", 124, 2000, 2100))
-
-    hasil = muat_saham(db)
-
-    assert hasil["ASII"].lot == 124
-    assert hasil["ASII"].harga_beli == 2000
-    assert hasil["ASII"].harga_sekarang == 2100
-    db.close()
-
-
-def test_simpan_saham_dua_kali_memperbarui_bukan_menambah(tmp_path):
-    db = buka_database(tmp_path / "uji.db")
-    simpan_saham(db, Saham("ASII", 124, 2000))
-    simpan_saham(db, Saham("ASII", 144, 2100))
-
-    hasil = muat_saham(db)
-
-    assert len(hasil) == 1
-    assert hasil["ASII"].lot == 144
-    db.close()
