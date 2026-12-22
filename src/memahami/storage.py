@@ -95,3 +95,30 @@ def muat_saham(db):
     ):
         hasil[kode] = Saham(kode, lot, harga_beli, harga_sekarang)
     return hasil
+
+
+def simpan_transaksi(db, transaksi):
+    """Tambah satu catatan transaksi ke riwayat."""
+    db.execute(
+        """
+        INSERT INTO transaksi (kode, lot, harga, jenis, tanggal, untung_terealisasi)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """,
+        (transaksi.kode, transaksi.lot, transaksi.harga, transaksi.jenis,
+         str(transaksi.tanggal), transaksi.untung_terealisasi),
+    )
+    db.commit()
+
+
+def muat_transaksi(db):
+    """Baca semua transaksi, urut sesuai id, kembalikan sebagai daftar Transaksi."""
+    hasil = []
+    for kode, lot, harga, jenis, tanggal, untung in db.execute(
+        "SELECT kode, lot, harga, jenis, tanggal, untung_terealisasi "
+        "FROM transaksi ORDER BY id"
+    ):
+        hasil.append(Transaksi.dari_dict({
+            "kode": kode, "lot": lot, "harga": harga, "jenis": jenis,
+            "tanggal": tanggal, "untung_terealisasi": untung,
+        }))
+    return hasil

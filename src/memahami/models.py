@@ -95,12 +95,12 @@ class Transaksi:
             "harga": self.harga,
             "jenis": self.jenis,
             "tanggal": str(self.tanggal),
-            "untung terealisasi": self.untung_terealisasi,
+            "untung_terealisasi": self.untung_terealisasi,
         }
 
     @classmethod
     def dari_dict(cls, data):
-        obj = cls(data["kode"], data["lot"], data["harga"], data["jenis"], data.get("untung terealisasi", 0))
+        obj = cls(data["kode"], data["lot"], data["harga"], data["jenis"], data.get("untung_terealisasi", 0))
         obj.tanggal = date.fromisoformat(data["tanggal"])
         return obj
 
