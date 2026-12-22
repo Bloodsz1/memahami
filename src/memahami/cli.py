@@ -7,7 +7,7 @@ Semua hitungan diserahkan ke models.py, semua urusan file ke storage.py.
 from memahami.ai import tanya_ai
 from memahami.harga import ambil_harga_cache
 from memahami.models import rupiah
-from memahami.storage import muat, simpan
+from memahami.storage import FILE_DB, buka_database, muat_portofolio, simpan_portofolio
 
 
 def baca_angka(pesan):
@@ -112,7 +112,8 @@ def menu_ambil_harga(portofolio):
 
 
 def main():
-    portofolio = muat()
+    db = buka_database(FILE_DB)
+    portofolio = muat_portofolio(db)
 
     while True:
         tampilkan_menu()
@@ -167,7 +168,9 @@ def main():
         except ValueError as error:
             print(f"Error: {error}")
 
-        simpan(portofolio)   # simpan otomatis setiap selesai aksi
+        simpan_portofolio(db, portofolio)
+
+    db.close()
 
 
 if __name__ == "__main__":
